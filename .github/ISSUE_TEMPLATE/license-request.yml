@@ -1,0 +1,78 @@
+name: ライセンスキーの申請
+description: Automation Vet を使うための無償ライセンスキーを申請します
+title: "[キー申請] "
+labels: ["license"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Automation Vet の無償ライセンスキーを申請するフォームです。
+
+        ⚠️ **このIssueは誰でも読める公開の場です。**
+        免許番号・住所・電話番号・生年月日などは**書かないでください**。
+        必要な場合はこちらから個別のご連絡方法をご案内します。
+
+  - type: input
+    id: machine-id
+    attributes:
+      label: マシンID
+      description: |
+        ソフトを起動すると出る「ライセンス認証」画面に表示されます
+        （「コピー」ボタンでコピーできます）。
+      placeholder: A1B2-C3D4-E5F6
+    validations:
+      required: true
+
+  - type: input
+    id: facility
+    attributes:
+      label: 施設名・法人名
+      description: 診療所名や所属先など、キーに記載する名称をご記入ください。
+      placeholder: ○○動物病院 ／ ○○株式会社 ○○診療所
+    validations:
+      required: true
+
+  - type: dropdown
+    id: qualification
+    attributes:
+      label: 獣医師資格
+      description: |
+        本ソフトは、獣医師がご自身の名義で交付する指示書の作成を補助するものです。
+        獣医師以外の方の使用は想定していません。
+      options:
+        - 獣医師です
+        - 獣医師が所属する法人・診療所の担当者です
+        - どちらでもない
+    validations:
+      required: true
+
+  - type: dropdown
+    id: species
+    attributes:
+      label: 主な対象畜種
+      description: 同梱の薬品データは豚向けです（牛・家禽は別途ご相談ください）。
+      options:
+        - 豚
+        - 牛
+        - 家禽
+        - その他・複数
+    validations:
+      required: true
+
+  - type: textarea
+    id: note
+    attributes:
+      label: ご質問・ご要望（任意）
+      placeholder: 使い方で分からない点、必要な機能などがあればご記入ください。
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 確認事項
+      options:
+        - label: 作成される指示書は獣医師名義の医療文書であり、内容の最終確認と責任は名義人である獣医師にあることを理解しました
+          required: true
+        - label: 同梱の薬品データ（休薬期間等）は配布時点のものであり、最終的には製品添付文書を確認することを理解しました
+          required: true
+        - label: このIssueに免許番号などの個人情報を書いていません
+          required: true

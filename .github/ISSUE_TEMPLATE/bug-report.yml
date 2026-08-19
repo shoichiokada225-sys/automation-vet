@@ -1,0 +1,48 @@
+name: 不具合・質問
+description: 動かない・エラーが出る・使い方が分からない
+title: "[相談] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ⚠️ **このIssueは誰でも読める公開の場です。**
+        農場名・顧客名・患者情報などが写った画面は貼らないでください。
+        エラーメッセージを貼る場合は、固有名詞を伏せてからお願いします。
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 何が起きましたか
+      placeholder: 「launcher.exe を実行しても何も起きない」「PDFを作ろうとするとエラーが出る」など
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: どこまで進みましたか
+      description: 実行した手順を順番にご記入ください。
+      placeholder: |
+        1. zipを解凍した（場所: C:\AutomationVet\）
+        2. launcher.exe を実行した
+        3. 「指示書PDF 一括生成」を押した
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: バージョン
+      description: フォルダ内の VERSION.txt に書いてあります。
+      placeholder: Automation Vet / ビルド日時 2026/08/19
+
+  - type: checkboxes
+    id: checked
+    attributes:
+      label: 確認済みの項目（当てはまるものにチェック）
+      options:
+        - label: zipを解凍する前に「プロパティ」→「許可する」にチェックした
+        - label: Program Files や OneDrive の中には置いていない
+        - label: 「設定編集」で診療所名・獣医師名を入力済み
+        - label: ライセンス認証は完了している（期限切れではない）
